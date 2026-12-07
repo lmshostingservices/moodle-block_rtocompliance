@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_rtocompliance';
-$plugin->version   = 2026050800;
+$plugin->version   = 2026120700;
 $plugin->requires  = 2022112800; // Moodle 4.1+
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.6'; // Fixed ZIP packaging — top-level directory now correctly named rtocompliance/ to comply with Moodle block plugin naming requirements.
-$plugin->supported = [401, 500]; // Moodle 4.1 to 5.0
+$plugin->release   = '1.0.7';
+$plugin->supported = [401, 503]; // Moodle 4.1 to 5.3
 $plugin->dependencies = [
-    'local_rtocompliance' => 2026050500127, // requires local_rtocompliance v4.4.47+
+    'local_rtocompliance' => 2026050500, // requires local_rtocompliance v4.4.47+
 ];
