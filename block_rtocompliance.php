@@ -31,21 +31,36 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Block rtocompliance.
+ *
+ * @package    block_rtocompliance
+ */
 class block_rtocompliance extends block_base {
+    /**
+     * Init.
+     */
     public function init() {
         $this->title = get_string('blocktitle', 'block_rtocompliance');
     }
 
+    /**
+     * Instance allow multiple.
+     */
     public function instance_allow_multiple() {
         return false;
     }
 
+    /**
+     * Has config.
+     */
     public function has_config() {
         return false;
     }
 
+    /**
+     * Applicable formats.
+     */
     public function applicable_formats() {
         return [
             'all'        => false,
@@ -56,6 +71,9 @@ class block_rtocompliance extends block_base {
         ];
     }
 
+    /**
+     * Get content.
+     */
     public function get_content() {
         global $CFG, $OUTPUT, $USER;
 
@@ -109,23 +127,33 @@ class block_rtocompliance extends block_base {
         }
 
         if ($role === 'student') {
-            // v4.9.108 STUDENT-DOC-REPOSITORY — Students see My Documents & Certificates + My Certificates links.
+            // V4.9.108 STUDENT-DOC-REPOSITORY — Students see My Documents & Certificates + My Certificates links.
             $html  = html_writer::start_tag('ul', ['class' => 'block_rtocompliance-links list-unstyled m-0']);
 
             $docsicon = $this->render_icon('folder-open');
-            $html .= html_writer::tag('li',
+            $html .= html_writer::tag(
+                'li',
                 html_writer::link(
                     new moodle_url('/local/rtocompliance/mydocs.php'),
-                    $docsicon . html_writer::tag('span', get_string('mydocuments', 'local_rtocompliance'), ['class' => 'block_rtocompliance-label']),
+                    $docsicon . html_writer::tag(
+                        'span',
+                        get_string('mydocuments', 'local_rtocompliance'),
+                        ['class' => 'block_rtocompliance-label']
+                    ),
                     ['class' => 'block_rtocompliance-link']
                 )
             );
 
             $certicon = $this->render_icon('award');
-            $html .= html_writer::tag('li',
+            $html .= html_writer::tag(
+                'li',
                 html_writer::link(
                     new moodle_url('/local/rtocompliance/mycerts.php'),
-                    $certicon . html_writer::tag('span', get_string('mycertificates', 'local_rtocompliance'), ['class' => 'block_rtocompliance-label']),
+                    $certicon . html_writer::tag(
+                        'span',
+                        get_string('mycertificates', 'local_rtocompliance'),
+                        ['class' => 'block_rtocompliance-label']
+                    ),
                     ['class' => 'block_rtocompliance-link']
                 )
             );
@@ -137,17 +165,24 @@ class block_rtocompliance extends block_base {
 
         $links = $this->get_links_for_role($role);
         if (empty($links)) {
-            $this->content->text = html_writer::tag('p',
+            $this->content->text = html_writer::tag(
+                'p',
                 get_string('no_access', 'block_rtocompliance'),
-                ['class' => 'text-muted small']);
+                ['class' => 'text-muted small']
+            );
             return $this->content;
         }
 
         $html  = html_writer::start_tag('ul', ['class' => 'block_rtocompliance-links list-unstyled m-0']);
         foreach ($links as $link) {
             $iconhtml = $this->render_icon($link['icon']);
-            $html .= html_writer::tag('li',
-                html_writer::link($link['url'], $iconhtml . html_writer::tag('span', $link['label'], ['class' => 'block_rtocompliance-label']), [
+            $html .= html_writer::tag(
+                'li',
+                html_writer::link($link['url'], $iconhtml . html_writer::tag(
+                    'span',
+                    $link['label'],
+                    ['class' => 'block_rtocompliance-label']
+                ), [
                     'class' => 'block_rtocompliance-link',
                 ]),
                 []
@@ -165,6 +200,9 @@ class block_rtocompliance extends block_base {
      * pages that the local_rtocompliance plugin already enforces capability
      * checks on, so there's no risk of leaking access here — the block is just
      * a discoverability shortcut.
+     *
+     * @param string $role
+     * @return array
      */
     private function get_links_for_role(string $role): array {
         if ($role === 'trainer') {
@@ -197,7 +235,7 @@ class block_rtocompliance extends block_base {
             ];
         }
 
-        // siteadmin OR manager — full quick-link set, ordered to match the
+        // Siteadmin OR manager — full quick-link set, ordered to match the
         // existing Site Administration → RTO Compliance tree in settings.php.
         return [
             [
@@ -246,19 +284,30 @@ class block_rtocompliance extends block_base {
     /**
      * Inline SVG icons (Lucide-style, currentColor stroke) so we don't have to
      * load a separate icon font or AMD module just for this block.
+     *
+     * @param string $name
+     * @return string
      */
     private function render_icon(string $name): string {
         $icons = [
             'home'            => '<path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
-            'users'           => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+            'users'           => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7"' .
+                ' r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
             'graduation-cap'  => '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>',
-            'clipboard-check' => '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+            'clipboard-check' => '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0' .
+                ' 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
             'award'           => '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
-            'user-check'      => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>',
-            'file-text'       => '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
-            'download'        => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+            'user-check'      => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7"' .
+                ' r="4"/><polyline points="16 11 18 13 22 9"/>',
+            'file-text'       => '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5' .
+                ' 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16"' .
+                ' y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+            'download'        => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10' .
+                ' 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
         ];
         $body = $icons[$name] ?? $icons['file-text'];
-        return '<svg class="block_rtocompliance-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $body . '</svg>';
+        return '<svg class="block_rtocompliance-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"' .
+            ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"' .
+            ' stroke-linejoin="round" aria-hidden="true">' . $body . '</svg>';
     }
 }
