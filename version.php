@@ -25,10 +25,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_rtocompliance';
-$plugin->version   = 2026120700;
+$plugin->version   = 2026120701;
 $plugin->requires  = 2022112800; // Moodle 4.1+
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.7';
+$plugin->release   = '1.0.8';
 $plugin->supported = [401, 503]; // Moodle 4.1 to 5.3
 $plugin->dependencies = [
     'local_rtocompliance' => 2026050500, // requires local_rtocompliance v4.4.47+
